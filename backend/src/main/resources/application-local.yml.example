@@ -1,0 +1,13 @@
+# 本地敏感配置模板：复制为同目录 application-local.yml（已被 .gitignore 排除）后填入真实值。
+# 严禁把真实口令 / 令牌提交到 Git；也可改用环境变量 SPRING_DATASOURCE_PASSWORD / INTERNAL_API_TOKEN 注入。
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/book_interpret_probe?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: bishe_app
+    password: <CHANGE_ME_MYSQL_PASSWORD>
+
+app:
+  python-engine:
+    internal-token: <CHANGE_ME_32_HEX_INTERNAL_API_TOKEN>
+  storage:
+    upload-dir: ../storage/uploads

@@ -1,0 +1,32 @@
+:root {
+  --bg-canvas: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --brand-primary: #2f4f8f;
+  --brand-primary-hover: #253f73;
+  --brand-soft: #eef2ff;
+
+  --semantic-success: #1f6f54;
+  --semantic-warning: #9a6311;
+  --semantic-danger: #b42318;
+  --semantic-info: #475569;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --sidebar-width: 224px;
+  --header-height: 56px;
+
+  --el-color-primary: #2f4f8f;
+  --el-color-success: #1f6f54;
+  --el-color-warning: #9a6311;
+  --el-color-danger: #b42318;
+  --el-border-color-light: #e2e8f0;
+  --el-font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "层级伴读",
+  "appid": "",
+  "description": "基于 LangGraph 的图书层级化解读与质量核验跨端伴读客户端",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueCompiler": "uni-app",
+    "compilerVersion": 3,
+    "distribute": {
+      "android": {
+        "usesCleartextTraffic": true,
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>"
+        ]
+      }
+    }
+  },
+  "h5": {
+    "title": "层级伴读",
+    "router": {
+      "mode": "hash"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+server:
+  port: ${SERVER_PORT:8080}
+  # 默认仅绑定本机回环；真机联调 Android APK 时通过环境变量 SERVER_ADDRESS=0.0.0.0 显式放开
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-exception: false
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: book-interpret-backend
+  config:
+    # 本机敏感配置（数据源口令、内部令牌）由 infra 生成于 gitignored 的 application-local.yml
+    import: optional:classpath:application-local.yml
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 55MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://127.0.0.1:3306/book_interpret_probe?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${SPRING_DATASOURCE_USERNAME:bishe_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      pool-name: bishe-hikari
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: always
+  cache:
+    type: caffeine
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    default-statement-timeout: 10
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  python-engine:
+    base-url: ${PYTHON_ENGINE_URL:http://127.0.0.1:8000}
+    internal-token: ${INTERNAL_API_TOKEN:}
+    connect-timeout-ms: 5000
+    read-timeout-ms: 15000
+  storage:
+    upload-dir: ${BOOK_UPLOAD_DIR:../storage/uploads}
+  cors:
+    allowed-origin-patterns:
+      - http://localhost:*
+      - http://127.0.0.1:*
+      - http://192.168.*:*
+      - http://172.16.*:*
+      - http://172.17.*:*
+      - http://172.18.*:*
+      - http://172.19.*:*
+      - http://172.20.*:*
+      - http://172.21.*:*
+      - http://172.22.*:*
+      - http://172.23.*:*
+      - http://172.24.*:*
+      - http://172.25.*:*
+      - http://172.26.*:*
+      - http://172.27.*:*
+      - http://172.28.*:*
+      - http://172.29.*:*
+      - http://172.30.*:*
+      - http://172.31.*:*
+      - http://10.*:*
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    com.bishe.reader: INFO

@@ -1,0 +1,75 @@
+# ==============================================================================
+# Secrets, credentials & local environment overrides (NEVER COMMIT)
+# ==============================================================================
+.env
+**/.env
+.env.*
+**/.env.*
+.env.*.local
+probe_engine/.env.docker
+*.local.yml
+*.local.properties
+application-local.yml
+application-local.properties
+**/application-local.yml
+**/application-local.properties
+*.pem
+*.key
+
+# Keep committed templates
+!.env.example
+!**/.env.example
+!application-local.yml.example
+!**/application-local.yml.example
+
+# ==============================================================================
+# Runtime databases, vector stores, corpus/copyright books & uploads
+# ==============================================================================
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+probe_engine/data/
+probe_engine/corpus/
+storage/
+uploads/
+*.epub
+
+# ==============================================================================
+# Build artifacts, dependencies, caches, IDE & OS files
+# ==============================================================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+target/
+node_modules/
+dist/
+unpackage/
+coverage/
+*.tsbuildinfo
+*.apk
+admin-web/auto-imports.d.ts
+admin-web/components.d.ts
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+.licenses/
+.qoder-office-docx-locks/
+
+# ==============================================================================
+# Large binary academic deliverables & reference archives (kept locally only)
+# ==============================================================================
+paper/
+_build02/
+_build03/
+*.docx
+*.pdf

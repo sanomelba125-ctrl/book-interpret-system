@@ -1,0 +1,4 @@
+# Copy this file to scripts\dev.local.ps1 (excluded from git) to override local tool paths.
+# $env:BISHE_PYTHON_EXE = '<path-to-python.exe>'
+# $env:BISHE_JAVA_EXE   = '<path-to-jdk17-java.exe>'
+# $env:BISHE_ADB_EXE    = '<path-to-adb.exe>'

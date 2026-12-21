@@ -1,0 +1,35 @@
+{
+  "pages": [
+    {
+      "path": "pages/bookshelf/index",
+      "style": {
+        "navigationBarTitleText": "书架",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/chapters/index",
+      "style": {
+        "navigationBarTitleText": "章节目录"
+      }
+    },
+    {
+      "path": "pages/reader/index",
+      "style": {
+        "navigationBarTitleText": "双源精读"
+      }
+    },
+    {
+      "path": "pages/settings/index",
+      "style": {
+        "navigationBarTitleText": "连接与离线设置"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "层级伴读",
+    "navigationBarBackgroundColor": "#FAF8F4",
+    "backgroundColor": "#FAF8F4"
+  }
+}
